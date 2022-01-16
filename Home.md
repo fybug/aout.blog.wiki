@@ -19,7 +19,14 @@
 > 带 _bin 后缀为带了依赖包的，没有 _bin 后缀则需要自己导入依赖
 
 - 在 PDWebpack 工作文件夹中的 `load/requireLib.js` 中导入 aout.blog 的插件部分为 `global.aout_blog`
-同时写入 `global.glob = require("globby");` 和 `global.marked = require("marked");` 导入依赖工具
+同时导入依赖工具 `global.glob` 和 `global.marked`
+
+```
+global.aout_blog = require("[aout.blogs文件夹的路径]");
+global.glob = require("globby");
+global.marked = require("marked");
+```
+
 
 - 在 PDWebpack 工作文件夹中的 `cofig/webpack/plugins.js` 中追加插件 `new aout_blog({itemnum: [博客列表单页的内容条数] })`
 
